@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beat Tapper</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+
+<section class="view on" id="home">
+  <h1>Beat Tapper<small>TAP WHEN THE LINE MEETS THE NOTE</small></h1>
+  <label class="dim" for="pname" style="margin-top:12px">Your name</label>
+  <input id="pname" maxlength="16" autocomplete="off">
+  <p class="msg err" id="homeMsg"></p>
+  <div id="songs"></div>
+  <button class="btn" id="toBoard">Leaderboard</button>
+  <button class="btn" id="toLearn">Learn how it works</button>
+</section>
+
+<section class="view" id="game">
+  <div class="hud">
+    <div><p class="dim mono" id="songInfo"></p><p class="mono" id="roundInfo" style="margin:2px 0 0"></p></div>
+    <p class="big mono" id="scoreInfo">0</p>
+  </div>
+  <div class="stage" id="stage"><div id="combo"></div><div id="scan"></div></div>
+  <div id="dots"></div>
+  <p class="dim" style="text-align:center">Tap the stage or press Space</p>
+</section>
+
+<section class="view" id="result">
+  <p class="dim mono" id="rSong"></p>
+  <p class="rank mono" id="rRank">A</p>
+  <p class="big mono" id="rScore">0</p>
+  <p class="msg" id="rMsg"></p>
+  <dl class="tally" id="rTally"></dl>
+  <button class="btn solid" id="rNext">Next</button>
+</section>
+
+<section class="view" id="board">
+  <h1>Ranking</h1>
+  <p class="msg" id="boardMsg"></p>
+  <div id="rows"></div>
+  <div class="search">
+    <div style="flex:1"><label class="dim" for="nameQ">Find a player (linear search)</label><input id="nameQ" maxlength="32" autocomplete="off"></div>
+    <button class="btn" id="nameBtn">Search</button>
+  </div>
+  <div class="search">
+    <div style="flex:1"><label class="dim" for="target2">Find a score (binary search)</label><input id="target2" type="number" min="0" step="1"></div>
+    <button class="btn" id="searchBtn">Search</button>
+  </div>
+  <p class="msg" id="searchMsg"></p>
+  <ol id="steps"></ol>
+  <button class="btn" id="simBtn">Simulate a round</button>
+  <button class="btn solid" id="toHome">Play again</button>
+</section>
+
+<section class="view" id="learn">
+  <h1>Learn<small>ARRAY / INSERTION SORT / BINARY SEARCH</small></h1>
+  <div class="tabs" id="tabs"></div>
+  <div id="lesson"></div>
+  <button class="btn" id="learnBack">Back</button>
+</section>
+
+</main>
+<audio id="bgm" src="bgmBeatTapper.mp3" loop preload="auto"></audio>
+<button id="muteBtn" aria-label="Music on or off">&#9834;</button>
+<button id="helpBtn" aria-label="Help">?</button>
+<aside id="help"><button class="btn" id="helpClose">Close</button><h2 id="helpT"></h2><div id="helpB"></div></aside>
+<script src="script.js"></script>
+</body>
+</html>
